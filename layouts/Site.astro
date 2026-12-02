@@ -120,12 +120,16 @@ const jsonLd = {
     <slot />
 
     <footer>
-      <span>© {new Date().getFullYear()} <span translate="no">{c.ui.footerName}</span></span>
+      <span>© <span id="copyright-year">{new Date().getFullYear()}</span> <span translate="no">{c.ui.footerName}</span></span>
       <span>{c.ui.footerPlace} · <span set:html={c.ui.builtWith} /></span>
     </footer>
   </div>
 
   <script is:inline>
+    try {
+      document.getElementById("copyright-year").textContent = new Date().getFullYear();
+    } catch (e) {}
+
     document.querySelector(".theme-toggle").addEventListener("click", function () {
       var root = document.documentElement;
       var dark = root.dataset.theme
