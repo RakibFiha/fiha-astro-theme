@@ -12,6 +12,8 @@
   --serif: ui-serif, "Iowan Old Style", "Hiragino Mincho ProN", "Palatino Linotype", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --serif-ja: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", ui-serif, Georgia, serif;
+  --sans-ja: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
   color-scheme: light;
 }
 
@@ -373,7 +375,7 @@ footer {
 
 /* Japanese pages */
 html[lang="ja"] body {
-  font-family: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  font-family: var(--sans-ja);
   line-height: 1.8;
 }
 html[lang="ja"] .hero h1,
@@ -381,7 +383,7 @@ html[lang="ja"] .lede,
 html[lang="ja"] .contact-big,
 html[lang="ja"] .page-head h1,
 html[lang="ja"] .notfound h1 {
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", ui-serif, Georgia, serif;
+  font-family: var(--serif-ja);
 }
 html[lang="ja"] .hero h1 { font-size: clamp(36px, 6.4vw, 56px); letter-spacing: .02em; line-height: 1.2; }
 html[lang="ja"] .eyebrow,
