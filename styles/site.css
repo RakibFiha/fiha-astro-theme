@@ -152,10 +152,8 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   border-bottom: 1px solid var(--rule);
 }
 .eyebrow {
-  margin: 0 0 18px;
-  font: 500 13px/1.4 var(--sans);
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  margin: 0 0 16px;
+  font: 500 15px/1.4 var(--sans);
   color: var(--accent);
 }
 .hero h1 {
@@ -166,7 +164,6 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .kana {
   margin: 10px 0 0;
   font: 400 15px/1.4 var(--sans);
-  letter-spacing: .08em;
   color: var(--faint);
 }
 .lede {
@@ -222,9 +219,7 @@ section {
 }
 section > h2 {
   margin: 4px 0 0;
-  font: 500 13px/1.4 var(--sans);
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font: 500 15px/1.4 var(--sans);
   color: var(--faint);
 }
 section p { margin: 0 0 16px; }
@@ -266,7 +261,6 @@ section p:last-child { margin-bottom: 0; }
   background: var(--accent-soft);
   color: var(--accent);
   font: 500 12px/1.7 var(--sans);
-  letter-spacing: .04em;
   vertical-align: 2px;
 }
 
@@ -309,7 +303,7 @@ section p:last-child { margin-bottom: 0; }
 .page-head h1 { margin: 0 0 16px; font: 500 clamp(36px, 6vw, 52px)/1.1 var(--serif); letter-spacing: -.01em; }
 .page-head .lede { margin: 0; max-width: 60ch; color: var(--muted); }
 .project { scroll-margin-top: 16px; }
-.project > h2 .when { font: 400 13px/1.9 var(--mono); letter-spacing: 0; text-transform: none; }
+.project > h2 .when { font: 400 13px/1.9 var(--mono); }
 .project h3 { margin: 0 0 8px; font: 600 20px/1.4 var(--sans); }
 .project h3 .anchor { text-decoration: none; }
 .project h3 .anchor:hover { color: var(--accent); }
@@ -317,9 +311,7 @@ section p:last-child { margin-bottom: 0; }
 .project .stack { margin-top: 10px; font: 400 13px/1.7 var(--mono); color: var(--faint); }
 .project h4 {
   margin: 24px 0 8px;
-  font: 500 12px/1.4 var(--sans);
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  font: 500 15px/1.4 var(--sans);
   color: var(--faint);
 }
 .project .points { margin: 0; padding-left: 18px; color: var(--muted); font-size: 16px; }
@@ -386,8 +378,6 @@ html[lang="ja"] .notfound h1 {
   font-family: var(--serif-ja);
 }
 html[lang="ja"] .hero h1 { font-size: clamp(36px, 6.4vw, 56px); letter-spacing: .02em; line-height: 1.2; }
-html[lang="ja"] .eyebrow,
-html[lang="ja"] section > h2 { letter-spacing: .1em; }
 html[lang="ja"] .lede { max-width: 30em; }
 /* Keep names and company names together instead of breaking mid-word */
 html[lang="ja"] .nw { white-space: nowrap; }
