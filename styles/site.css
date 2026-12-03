@@ -5,7 +5,7 @@
   --surface: #ffffff;
   --ink: #1c1b1a;
   --muted: #5f5b56;
-  --faint: #8b857e;
+  --faint: #736d66;           /* 4.8:1 on --bg; 4.5:1 is the WCAG AA floor for text */
   --rule: #e6e1da;
   --accent: #c23b22;          /* shu: Japanese vermilion */
   --accent-soft: #c23b2214;
@@ -21,7 +21,7 @@
     --surface: #1c1b19;
     --ink: #ece8e2;
     --muted: #a8a29a;
-    --faint: #7c766f;
+    --faint: #88827b;
     --rule: #2c2a27;
     --accent: #ef6b4f;
     --accent-soft: #ef6b4f1f;
@@ -34,7 +34,7 @@
   --surface: #1c1b19;
   --ink: #ece8e2;
   --muted: #a8a29a;
-  --faint: #7c766f;
+  --faint: #88827b;           /* 4.5:1 on --surface too */
   --rule: #2c2a27;
   --accent: #ef6b4f;
   --accent-soft: #ef6b4f1f;
