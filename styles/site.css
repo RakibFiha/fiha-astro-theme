@@ -5,13 +5,15 @@
   --surface: #ffffff;
   --ink: #1c1b1a;
   --muted: #5f5b56;
-  --faint: #8b857e;
+  --faint: #736d66;           /* 4.8:1 on --bg; 4.5:1 is the WCAG AA floor for text */
   --rule: #e6e1da;
   --accent: #c23b22;          /* shu: Japanese vermilion */
   --accent-soft: #c23b2214;
   --serif: ui-serif, "Iowan Old Style", "Hiragino Mincho ProN", "Palatino Linotype", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --serif-ja: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", ui-serif, Georgia, serif;
+  --sans-ja: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
   color-scheme: light;
 }
 
@@ -21,7 +23,7 @@
     --surface: #1c1b19;
     --ink: #ece8e2;
     --muted: #a8a29a;
-    --faint: #7c766f;
+    --faint: #88827b;
     --rule: #2c2a27;
     --accent: #ef6b4f;
     --accent-soft: #ef6b4f1f;
@@ -34,7 +36,7 @@
   --surface: #1c1b19;
   --ink: #ece8e2;
   --muted: #a8a29a;
-  --faint: #7c766f;
+  --faint: #88827b;           /* 4.5:1 on --surface too */
   --rule: #2c2a27;
   --accent: #ef6b4f;
   --accent-soft: #ef6b4f1f;
@@ -44,6 +46,11 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* clip, not hidden: hidden makes a scroll container and breaks position: sticky */
+html, body { overflow-x: clip; }
+/* A long name or word in a display head wraps instead of pushing the page wider on a phone */
+.hero h1, .page-head h1, .notfound h1 { overflow-wrap: break-word; min-width: 0; }
 
 body {
   margin: 0;
@@ -150,10 +157,8 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   border-bottom: 1px solid var(--rule);
 }
 .eyebrow {
-  margin: 0 0 18px;
-  font: 500 13px/1.4 var(--sans);
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  margin: 0 0 16px;
+  font: 500 15px/1.4 var(--sans);
   color: var(--accent);
 }
 .hero h1 {
@@ -164,7 +169,6 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .kana {
   margin: 10px 0 0;
   font: 400 15px/1.4 var(--sans);
-  letter-spacing: .08em;
   color: var(--faint);
 }
 .lede {
@@ -208,7 +212,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .links a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .links svg { width: 16px; height: 16px; flex: none; }
 .links .primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.links .primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.links .primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 
 /* Sections */
 section {
@@ -220,9 +224,7 @@ section {
 }
 section > h2 {
   margin: 4px 0 0;
-  font: 500 13px/1.4 var(--sans);
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font: 500 15px/1.4 var(--sans);
   color: var(--faint);
 }
 section p { margin: 0 0 16px; }
@@ -264,7 +266,6 @@ section p:last-child { margin-bottom: 0; }
   background: var(--accent-soft);
   color: var(--accent);
   font: 500 12px/1.7 var(--sans);
-  letter-spacing: .04em;
   vertical-align: 2px;
 }
 
@@ -307,7 +308,7 @@ section p:last-child { margin-bottom: 0; }
 .page-head h1 { margin: 0 0 16px; font: 500 clamp(36px, 6vw, 52px)/1.1 var(--serif); letter-spacing: -.01em; }
 .page-head .lede { margin: 0; max-width: 60ch; color: var(--muted); }
 .project { scroll-margin-top: 16px; }
-.project > h2 .when { font: 400 13px/1.9 var(--mono); letter-spacing: 0; text-transform: none; }
+.project > h2 .when { font: 400 13px/1.9 var(--mono); }
 .project h3 { margin: 0 0 8px; font: 600 20px/1.4 var(--sans); }
 .project h3 .anchor { text-decoration: none; }
 .project h3 .anchor:hover { color: var(--accent); }
@@ -315,9 +316,7 @@ section p:last-child { margin-bottom: 0; }
 .project .stack { margin-top: 10px; font: 400 13px/1.7 var(--mono); color: var(--faint); }
 .project h4 {
   margin: 24px 0 8px;
-  font: 500 12px/1.4 var(--sans);
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  font: 500 15px/1.4 var(--sans);
   color: var(--faint);
 }
 .project .points { margin: 0; padding-left: 18px; color: var(--muted); font-size: 16px; }
@@ -373,7 +372,7 @@ footer {
 
 /* Japanese pages */
 html[lang="ja"] body {
-  font-family: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  font-family: var(--sans-ja);
   line-height: 1.8;
 }
 html[lang="ja"] .hero h1,
@@ -381,11 +380,9 @@ html[lang="ja"] .lede,
 html[lang="ja"] .contact-big,
 html[lang="ja"] .page-head h1,
 html[lang="ja"] .notfound h1 {
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", ui-serif, Georgia, serif;
+  font-family: var(--serif-ja);
 }
 html[lang="ja"] .hero h1 { font-size: clamp(36px, 6.4vw, 56px); letter-spacing: .02em; line-height: 1.2; }
-html[lang="ja"] .eyebrow,
-html[lang="ja"] section > h2 { letter-spacing: .1em; }
 html[lang="ja"] .lede { max-width: 30em; }
 /* Keep names and company names together instead of breaking mid-word */
 html[lang="ja"] .nw { white-space: nowrap; }
