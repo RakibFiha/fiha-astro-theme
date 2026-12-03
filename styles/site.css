@@ -47,6 +47,11 @@
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
+/* clip, not hidden: hidden makes a scroll container and breaks position: sticky */
+html, body { overflow-x: clip; }
+/* A long name or word in a display head wraps instead of pushing the page wider on a phone */
+.hero h1, .page-head h1, .notfound h1 { overflow-wrap: break-word; min-width: 0; }
+
 body {
   margin: 0;
   background: var(--bg);
